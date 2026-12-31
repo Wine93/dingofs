@@ -18,21 +18,21 @@ Please make sure that the hosts specified in the subsequent mount/unmount are im
 $ vim hosts.yaml 
 ```
 
-``` yaml 
-global: 
- user: dingo 
- ssh_port: 22 
- private_key_file: /home/dingo/.ssh/id_rsa
+```yaml
+global:
+  user: dingo
+  ssh_port: 22
+  private_key_file: /home/dingo/.ssh/id_rsa
 
-private_key_file: /home/dingo/.ssh/id_rsa
-  - host: server-host1 
- hostname: 10.0.1.1
-  - host: server-host2 
- hostname: 10.0.1.2
-  - host: server-host3 
- hostname: 10.0.1.3
-  - host: client-host 
- hostname: 10.0.1.4 
+hosts:
+  - host: server-host1
+    hostname: 10.0.1.1
+  - host: server-host2
+    hostname: 10.0.1.2
+  - host: server-host3
+    hostname: 10.0.1.3
+  - host: client-host
+    hostname: 10.0.1.4
 ```
 
 ### 2. import hosts list 
@@ -100,10 +100,10 @@ s3.endpoint: <>
 s3.bucket_name: <> 
 container_image: dingodatabase/dingofs:latest 
 mdsOpt.rpcRetryOpt.addrs: 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700 
-log _dir: /home/dingo/logs/client 
+log_dir: /home/dingo/logs/client 
 data_dir: /home/dingo/data/dingofs 
-disk_cache.cache_dir: /dingofs/client/cache/1:10240;/dingofs/client/ cache/2:10240;/dingofs/client/cache/3:10240 # container_path:size 
-mount_dirs: /mnt/cache/1:/dingofs/client/cache/1;/mnt/cache/2:/ dingofs/client/cache/2;/mnt/cache/3:/dingofs/client/cache/3 # host_path:container_path
+disk_cache.cache_dir: /dingofs/client/cache/1:10240;/dingofs/client/cache/2:10240;/dingofs/client/cache/3:10240 # container_path:size 
+mount_dirs: /mnt/cache/1:/dingofs/client/cache/1;/mnt/cache/2:/dingofs/client/cache/2;/mnt/cache/3:/dingofs/client/cache/3 # host_path:container_path
 
 # quota 
 quota.capacity: 10 
