@@ -45,28 +45,45 @@ Step 3: Deploy Minio (optional)
 
 This step is optional.
 
-So you need to deploy an S3 storage or use a public cloud object storage such as Amazon S3, AliCloud OSS, Tencent Cloud OSS, etc.
-The following will show if you can quickly deploy a [Minio][minio] for S3 backend storage using Docker:
+If you already have an S3-compatible backend (such as Amazon S3, Alibaba Cloud OSS, or Tencent Cloud COS), skip this step. For a local evaluation, use the same digest-pinned MinIO community image as the DingoFS CI configuration on a trusted test host.
 
-```shell 
-$ mkdir minio-data 
-$ sudo docker run -d --name minio \
--p 9000:9000 \
--p 9900:9900 \
--v minio-data:/data \\
---restart unless-stopped \ 
-minio/minio server /data --console-address ":9900" 
-``` 
-> 📢 **Note:** 
-> 
-> minio-data in the run parameter is a local path, you need to create this directory in advance before running the minio You need to create this directory in advance before running the container
+Choose a root user (at least 3 characters) and password (at least 8 characters):
+
+```bash
+read -r -p "MinIO root user: " MINIO_ROOT_USER
+read -r -s -p "MinIO root password: " MINIO_ROOT_PASSWORD
+printf '\n'
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+
+sudo docker run -d --name minio \
+  -p 9000:9000 \
+  -p 9900:9900 \
+  -e MINIO_ROOT_USER="$MINIO_ROOT_USER" \
+  -e MINIO_ROOT_PASSWORD="$MINIO_ROOT_PASSWORD" \
+  -v minio-data:/data \
+  --restart unless-stopped \
+  pgsty/minio@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372 \
+  server /data --console-address ":9900"
+```
+
+> 📢 **Note:**
+>
+> Docker creates the named volume `minio-data` if it does not exist. The pinned image is for local evaluation, not a production deployment recommendation.
+
+Check the service is ready before creating a bucket:
+
+```bash
+curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:9000/minio/health/live && \
+  sudo docker exec minio mc alias set local http://127.0.0.1:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" && \
+  sudo docker exec minio mc mb --ignore-existing local/dingofs && \
+  unset MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+```
 
 > 💡 **Reminder:**
-> 
-> The following information will be used to fill in the [S3-related-config](../dingoadm/topology.md#important-dingofs-configuration-items) in the client configuration file in step 4: 
-> * The default `Access Key` and `Secret Key` for the root user are both `minioadmin` 
-> * The S3 service access address is `http://$IP:9000`, and you need to access `http://$IP:9000` from your browser to create a bucket 
-> * For more details on deployment, you can refer to [deploy-minio-standalone][deploy-minio-standalone].
+>
+> The following information will be used to fill in the [S3-related-config](../dingoadm/topology.md#important-dingofs-configuration-items) in the client configuration file in step 4:
+> * Use the root user and password you chose above for `s3.ak` and `s3.sk`.
+> * Use `http://<minio-host-ip>:9000` for `s3.endpoint` and `dingofs` for `s3.bucket_name`. The MinIO console is available on port 9900.
 
 Step 4: Prepare the client configuration file
 ---
@@ -178,8 +195,6 @@ Other: unmount the filesystem
 $ dingoadm umount <mount-point> --host client-host 
 ```
 
-[minio]: https://github.com/minio/minio
-[deploy-minio-standalone]: https://docs.min.io/minio/baremetal/installation/deploy-minio-standalone.html
 [hosts]: ../hosts.md
 [important-config]: ../topology.md
 [dingofs-client-conf]: https://github.com/dingodb/dingofs/tree/main/conf/client.conf

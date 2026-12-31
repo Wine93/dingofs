@@ -83,74 +83,45 @@ msgid "This step is optional."
 msgstr "该步骤为可选步骤。"
 
 #: ../../source/deployment/dingofs-client-deployment.md:48
-#: 0d008e79f641459d90d6a54c4511b85c
-msgid ""
-"So you need to deploy an S3 storage or use a public cloud object storage such "
-"as Amazon S3, AliCloud OSS, Tencent Cloud OSS, etc. The following will show if "
-"you can quickly deploy a [Minio][minio] for S3 backend storage using Docker:"
-msgstr ""
-"所以你需要部署一个 S3 存储或使用公有云对象存储，如亚马逊 S3、阿里云 OSS、腾讯"
-"云 OSS 等。下面将展示如果利用 Docker 快速部署一个 [Minio][minio] 来作为 S3 后端"
-"存储："
+msgid "If you already have an S3-compatible backend (such as Amazon S3, Alibaba Cloud OSS, or Tencent Cloud COS), skip this step. For a local evaluation, use the same digest-pinned MinIO community image as the DingoFS CI configuration on a trusted test host."
+msgstr "如果已有 S3 兼容的存储后端（如 Amazon S3、阿里云 OSS 或腾讯云 COS），可跳过此步骤。本地试用时，请在可信的测试主机上使用与 DingoFS CI 配置一致的、通过 digest 固定版本的 MinIO 社区镜像。"
 
-#: ../../source/deployment/dingofs-client-deployment.md:60
-#: ../../source/deployment/dingofs-client-deployment.md:128
-#: ../../source/deployment/dingofs-client-deployment.md:132
-#: ../../source/deployment/dingofs-client-deployment.md:175
+#: ../../source/deployment/dingofs-client-deployment.md:50
+msgid "Choose a root user (at least 3 characters) and password (at least 8 characters):"
+msgstr "请设置 root 用户名（至少 3 个字符）和密码（至少 8 个字符）："
+
+#: ../../source/deployment/dingofs-client-deployment.md:69
+#: ../../source/deployment/dingofs-client-deployment.md:135
+#: ../../source/deployment/dingofs-client-deployment.md:139
+#: ../../source/deployment/dingofs-client-deployment.md:182
 #: 5220fe0db9ea4527b5ccec038b11d4b5 bba0f8a6ba0a4a4c9f94530cd789ea58
 #: e46cfc3974ae4a79867e1482ee56a61f
 msgid "📢 **Note:**"
 msgstr "📢 **注意**"
 
-#: ../../source/deployment/dingofs-client-deployment.md:62
-#: b25b10bbcabe4843b7ae821de9a53419
-msgid ""
-"minio-data in the run parameter is a local path, you need to create this "
-"directory in advance before running the minio You need to create this "
-"directory in advance before running the container"
-msgstr ""
-"运行参数中的 minio-data 为本地路径，你需要在运行 minio 容器之前，提前创建这个目"
-"录"
+#: ../../source/deployment/dingofs-client-deployment.md:71
+msgid "Docker creates the named volume `minio-data` if it does not exist. The pinned image is for local evaluation, not a production deployment recommendation."
+msgstr "如果命名卷 `minio-data` 不存在，Docker 会自动创建。该固定版本的镜像仅用于本地试用，不作为生产部署建议。"
 
-#: ../../source/deployment/dingofs-client-deployment.md:64
-#: c28446afa3dc4f4085fac97155270cd7
+#: ../../source/deployment/dingofs-client-deployment.md:73
+msgid "Check the service is ready before creating a bucket:"
+msgstr "创建 bucket 之前，请确认服务已就绪："
+
+#: ../../source/deployment/dingofs-client-deployment.md:82
 msgid "💡 **Reminder:**"
 msgstr "💡 **提醒**"
 
-#: ../../source/deployment/dingofs-client-deployment.md:66
-#: 58eddb5cadd24ea28a0bbbe2fac305a0
-msgid ""
-"The following information will be used to fill in the [S3-related-config](../"
-"dingoadm/topology.md#important-dingofs-configuration-items) in the client "
-"configuration file in step 4:"
-msgstr ""
-"以下这些信息将用于第 4 步的client配置文件中 [S3 相关配置项](../dingoadm/"
-"topology.md#important-dingofs-configuration-items) 的填写："
+#: ../../source/deployment/dingofs-client-deployment.md:84
+msgid "The following information will be used to fill in the [S3-related-config](../dingoadm/topology.md#important-dingofs-configuration-items) in the client configuration file in step 4:"
+msgstr "以下信息将用于第 4 步客户端配置文件中的 [S3 相关配置项](../dingoadm/topology.md#important-dingofs-configuration-items)："
 
-#: ../../source/deployment/dingofs-client-deployment.md:67
-#: bb775799e63d4f20ace4508b1e513eb6
-msgid ""
-"The default `Access Key` and `Secret Key` for the root user are both "
-"`minioadmin`"
-msgstr "root 用户默认的 `Access Key` 以及 `Secret Key` 都为 `minioadmin`"
+#: ../../source/deployment/dingofs-client-deployment.md:85
+msgid "Use the root user and password you chose above for `s3.ak` and `s3.sk`."
+msgstr "将上面设置的 root 用户名和密码分别填入 `s3.ak` 和 `s3.sk`。"
 
-#: ../../source/deployment/dingofs-client-deployment.md:68
-#: 3a099e60a9ba47ac8c393a42367c7f3b
-msgid ""
-"The S3 service access address is `http://$IP:9000`, and you need to access "
-"`http://$IP:9000` from your browser to create a bucket"
-msgstr ""
-"S3 服务的访问地址为 `http://$IP:9000`， 你需要通过浏览器访问 `http://$IP:9000` "
-"来创建一个桶"
-
-#: ../../source/deployment/dingofs-client-deployment.md:69
-#: 9616c8090ad04ac5a17e71d1cdf3a382
-msgid ""
-"For more details on deployment, you can refer to [deploy-minio-standalone]"
-"[deploy-minio-standalone]."
-msgstr ""
-"关于部署的更多详细信息，你可以参考 [deploy-minio-standalone][deploy-minio-"
-"standalone]"
+#: ../../source/deployment/dingofs-client-deployment.md:86
+msgid "Use `http://<minio-host-ip>:9000` for `s3.endpoint` and `dingofs` for `s3.bucket_name`. The MinIO console is available on port 9900."
+msgstr "`s3.endpoint` 填写 `http://<minio-host-ip>:9000`，`s3.bucket_name` 填写 `dingofs`。MinIO 控制台通过 9900 端口访问。"
 
 #: ../../source/deployment/dingofs-client-deployment.md:71
 #: fb3bfb5c9472462fb2f151f876683aba
